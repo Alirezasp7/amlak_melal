@@ -43,6 +43,7 @@ const ApartmentBuy = () => {
             const response = await fetch("http://127.0.0.1:8000/requests/buy-apartment/", {
                 method: "POST",
                 headers: {
+                    "X-CSRFToken": token,
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
@@ -111,16 +112,17 @@ const ApartmentBuy = () => {
             <div className="addition-page">
                 <p><label htmlFor="district">District:</label> <input id="district" name="district" type="number" step={1} value={district ?? ""} onChange={(e) => setDistrict(Number(e.target.value))} /></p>
                 <p><label htmlFor="description">Description:</label> <textarea id="description" name="description" value={description} onChange={(e) => setDescription(e.target.value)} /></p>
-                <p><label htmlFor="min_price">Minimum price:</label> <input id="min_price" name="min_price" type="number" min={0} step={0.1} value={minPrice ?? ""} onChange={(e) => setMinPrice(Number(e.target.value))} /> billion</p>
-                <p><label htmlFor="max_price">Maximum price:</label> <input id="max_price" name="max_price" type="number" min={0} step={0.1} value={maxPrice ?? ""} onChange={(e) => setMaxPrice(Number(e.target.value))} /> billion</p>
-                <p><label htmlFor="min_area">Minimum area:</label> <input id="min_area" name="min_area" type="number" min={0} step={0.1} value={minArea ?? ""} onChange={(e) => setMinArea(Number(e.target.value))} /> meter</p>
-                <p><label htmlFor="max_area">Maximum area:</label> <input id="max_area" name="max_area" type="number" min={0} step={0.1} value={maxArea ?? ""} onChange={(e) => setMaxArea(Number(e.target.value))} /> meter</p>
-                <p><label htmlFor="bedrooms">Bedrooms:</label> <input
-                    id="bedrooms" name="bedrooms"
-                    max={15} min={0} step={1}
-                    type="number"
-                    value={bedroomNumber ?? ""}
-                    onChange={(e) => (setBedroomNumber(Number(e.target.value)))} />
+                <p><label htmlFor="min_price">Minimum price:</label> <input id="min_price" name="min_price" type="number" min={0} step={1} value={minPrice ?? ""} onChange={(e) => setMinPrice(Number(e.target.value))} /> billion</p>
+                <p><label htmlFor="max_price">Maximum price:</label> <input id="max_price" name="max_price" type="number" min={0} step={1} value={maxPrice ?? ""} onChange={(e) => setMaxPrice(Number(e.target.value))} /> billion</p>
+                <p><label htmlFor="min_area">Minimum area:</label> <input id="min_area" name="min_area" type="number" min={0} step={1} value={minArea ?? ""} onChange={(e) => setMinArea(Number(e.target.value))} /> meter</p>
+                <p><label htmlFor="max_area">Maximum area:</label> <input id="max_area" name="max_area" type="number" min={0} step={1} value={maxArea ?? ""} onChange={(e) => setMaxArea(Number(e.target.value))} /> meter</p>
+                <p><label htmlFor="bedrooms">Bedrooms:</label> 
+                    <select value={bedroomNumber} onChange={(e) => setBedroomNumber(e.target.value)}>
+                        <option value="">Select an option</option>
+                        <option value="option1">Option 1</option>
+                        <option value="option2">Option 2</option>
+                        <option value="option3">Option 3</option>
+                    </select>
                 </p>
                 <p><label htmlFor="year_built">Year built:</label> <input id="year_built" name="year_built" type="number" step={1} value={yearBuilt ?? ""} onChange={(e) => setYearBuilt(Number(e.target.value))} /></p>
                 <p><label htmlFor="has_parking">Parking?</label> <input id="has_parking" name="has_parking" type="checkbox" checked={hasParking} onChange={(e) => setHasParking(e.target.checked)} /></p>

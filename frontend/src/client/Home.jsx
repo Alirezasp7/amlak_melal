@@ -86,7 +86,6 @@ const Home = () => {
                 console.log(nameErr);
 
             } finally {} 
-
     };
 
     useEffect(() => {
