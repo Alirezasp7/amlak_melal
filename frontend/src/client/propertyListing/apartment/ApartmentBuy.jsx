@@ -117,11 +117,14 @@ const ApartmentBuy = () => {
                 <p><label htmlFor="min_area">Minimum area:</label> <input id="min_area" name="min_area" type="number" min={0} step={1} value={minArea ?? ""} onChange={(e) => setMinArea(Number(e.target.value))} /> meter</p>
                 <p><label htmlFor="max_area">Maximum area:</label> <input id="max_area" name="max_area" type="number" min={0} step={1} value={maxArea ?? ""} onChange={(e) => setMaxArea(Number(e.target.value))} /> meter</p>
                 <p><label htmlFor="bedrooms">Bedrooms:</label> 
-                    <select value={bedroomNumber} onChange={(e) => setBedroomNumber(e.target.value)}>
+                    <select value={bedroomNumber} onChange={(e) => setBedroomNumber(Number(e.target.value))}>
                         <option value="">Select an option</option>
-                        <option value="option1">Option 1</option>
-                        <option value="option2">Option 2</option>
-                        <option value="option3">Option 3</option>
+                        <option value="0">no room</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5+</option>
                     </select>
                 </p>
                 <p><label htmlFor="year_built">Year built:</label> <input id="year_built" name="year_built" type="number" step={1} value={yearBuilt ?? ""} onChange={(e) => setYearBuilt(Number(e.target.value))} /></p>
