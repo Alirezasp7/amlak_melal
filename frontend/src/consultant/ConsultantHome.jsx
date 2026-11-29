@@ -5,9 +5,12 @@ import './design/ConsultantHome.css'
 const ConsultantHome = () => {
     const myDoneProjects = [{name:'A', price:'10', type:'rent'},{name:'b', price:'3', type:'rent'},
         {name:'c', price:'20', type:'rent'},{name:'d', price:'25', type:'rent'},{name:'e', price:'106', type:'rent'},
-        {name:'f', price:'23', type:'rent'},{name:'g', price:'56', type:'rent'}];
+        {name:'f', price:'23', type:'sell'},{name:'g', price:'56', type:'sell'}];
 
     const [openItems, setOpenItems] = useState([]);
+
+    const sellTypeFilter = myDoneProjects.filter( myDoneProjects.type == 'sell');
+    const rentTypeFilter = myDoneProjects.filter( myDoneProjects.type == 'rent');
 
     const toggle = (name) =>
       setOpenItems((prev) =>

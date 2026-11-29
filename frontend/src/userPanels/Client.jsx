@@ -6,9 +6,12 @@ import About from '../client/About';
 import Details from '../client/Details';
 import Addition from '../client/Addition';
 import SignUp from '../auth/SignUp';
+import LogIn from '../auth/LogIn';
 import ClientDashboard from '../client/ClientDashboard';
 import Favorites from '../client/Favorites';
 import EditProperty from '../client/EditProperty';
+import EditInfo from '../auth/EditInfo';
+import AuthPage from '../auth/AuthPage';
 //property listing
 import ApartmentBuy from '../client/propertyListing/apartment/ApartmentBuy';
 import ApartmentSell from '../client/propertyListing/apartment/ApartmentSell';
@@ -38,7 +41,9 @@ function Client() {
           <Route path='/' element={<Home/>}/>
           <Route path="/Home/:id" element={<Details/>}/>
           <Route path='/Home/Addition' element={<Addition/>}/>
+          <Route path='/AuthPage' element={<AuthPage/>}/>
           <Route path='/SignUp' element={<SignUp/>}/>
+          <Route path='/LogIn' element={<LogIn/>}/>
           <Route path='/ClientDashboard' element={<ClientDashboard/>}/>
           <Route path='/ClientDashboard/:id' element={<EditProperty/>}/>
           <Route path='/Favorites' element={<Favorites/>}/>
