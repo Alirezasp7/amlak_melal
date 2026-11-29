@@ -56,6 +56,7 @@ const DemolitionBuy = () => {
             const response = await fetch("http://localhost:8001/realEstate", {
                 method: "POST",
                 headers: {
+                    "X-CSRFToken": token,
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
