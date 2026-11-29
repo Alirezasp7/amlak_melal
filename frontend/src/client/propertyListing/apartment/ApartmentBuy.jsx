@@ -33,7 +33,7 @@ const ApartmentBuy = () => {
         if (isSending || added) {
             return;
         }
-
+        
         setIsSending(true);
         setDisplay("block");
         setMessage("Sending...");

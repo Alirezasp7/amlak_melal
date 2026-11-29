@@ -49,6 +49,7 @@ const ApartmentSell = () => {
             const response = await fetch("http://127.0.0.1:8000/requests/sell-apartment/", {
                 method: "POST",
                 headers: {
+                    "X-CSRFToken": token,
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({

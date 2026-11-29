@@ -57,6 +57,7 @@ const CommercialSell = () => {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
+                    "X-CSRFToken": token,
                 },
                 body: JSON.stringify({
                     title: title,
