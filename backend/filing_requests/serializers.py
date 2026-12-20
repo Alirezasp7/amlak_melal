@@ -7,6 +7,8 @@ class BuyApartmentSerializer(serializers.ModelSerializer):
     class Meta:
         model = BuyApartmentRequest
         fields = [
+            "user_type",
+            "property_type",
             "district",
             "min_price", "max_price",
             "min_area", "max_area",
@@ -32,6 +34,8 @@ class SellApartmentSerializer(serializers.ModelSerializer):
     class Meta:
         model = SellApartmentRequest
         fields = [
+            "user_type",
+            "property_type",
             "picture_1",
             "picture_2",
             "picture_3",
@@ -57,6 +61,8 @@ class RentApartmentSerializer(serializers.ModelSerializer):
     class Meta:
         model = RentApartmentRequest      
         fields = [
+            "user_type",
+            "property_type",
             "district",
             "min_area",
             "max_area",
@@ -87,6 +93,8 @@ class LeaseApartmentSerializer(serializers.ModelSerializer):
     class Meta:
         model = LeaseApartmentRequest
         fields = [
+            "user_type",
+            "property_type",
             "picture_1",
             "picture_2",
             "picture_3",
@@ -122,6 +130,8 @@ class BuyOfficeSerializer(serializers.ModelSerializer):
     class Meta:
         model = BuyOfficeRequest
         fields = [
+            "user_type",
+            "property_type",
             "district",
             "min_price", "max_price",
             "min_area", "max_area",
@@ -148,6 +158,8 @@ class SellOfficeSerializer(serializers.ModelSerializer):
     class Meta:
         model = SellOfficeRequest
         fields = [
+            "user_type",
+            "property_type",
             "picture_1",
             "picture_2",
             "picture_3",
@@ -172,6 +184,8 @@ class RentOfficeSerializer(serializers.ModelSerializer):
     class Meta:
         model = RentOfficeRequest
         fields = [
+            "user_type",
+            "property_type",
             "district",
             "min_area",
             "max_area",
@@ -202,7 +216,9 @@ class RentOfficeSerializer(serializers.ModelSerializer):
 class LeaseOfficeSerializer(serializers.ModelSerializer):
     class Meta:
         model = LeaseOfficeRequest
-        fields = [  
+        fields = [
+            "user_type",
+            "property_type",  
             "picture_1",
             "picture_2",
             "picture_3",
@@ -239,6 +255,8 @@ class BuyCommercialSerializer(serializers.ModelSerializer):
     class Meta:
         model = BuyCommercialRequest
         fields = [
+            "user_type",
+            "property_type",
             "district",
             "min_price", "max_price",
             "min_area", "max_area",
@@ -265,6 +283,8 @@ class SellCommercialSerializer(serializers.ModelSerializer):
     class Meta:
         model = SellCommercialRequest
         fields = [
+            "user_type",
+            "property_type",
             "picture_1",
             "picture_2",
             "picture_3",
@@ -289,17 +309,19 @@ class RentCommercialSerializer(serializers.ModelSerializer):
     class Meta:
         model = RentCommercialRequest
         fields = [
-                "district",
-                "min_area",
-                "max_area",
-                "rooms",
-                "year_built",
-                "min_deposit",
-                "max_deposit",
-                "min_monthly_rent",
-                "max_monthly_rent",
-                "has_elevator", "has_parking", "has_storage",
-                "description"
+            "user_type",
+            "property_type",
+            "district",
+            "min_area",
+            "max_area",
+            "rooms",
+            "year_built",
+            "min_deposit",
+            "max_deposit",
+            "min_monthly_rent",
+            "max_monthly_rent",
+            "has_elevator", "has_parking", "has_storage",
+            "description"
         ]
 
     def validate(self, data):
@@ -319,6 +341,8 @@ class LeaseCommercialSerializer(serializers.ModelSerializer):
     class Meta:
         model = LeaseCommercialRequest
         fields = [
+            "user_type",
+            "property_type",
             "picture_1",
             "picture_2",
             "picture_3",
@@ -349,3 +373,19 @@ class LeaseCommercialSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(errors)
 
         return data
+
+
+SERIALIZER_MAP = { #this mapping is for RequestListView
+    BuyApartmentRequest: BuyApartmentSerializer,
+    SellApartmentRequest: SellApartmentSerializer,
+    RentApartmentRequest: RentApartmentSerializer,
+    LeaseApartmentRequest: LeaseApartmentSerializer,
+    BuyOfficeRequest: BuyOfficeSerializer,
+    SellOfficeRequest: SellOfficeSerializer,
+    RentOfficeRequest: RentOfficeSerializer,
+    LeaseOfficeRequest: LeaseOfficeSerializer,
+    BuyCommercialRequest: BuyCommercialSerializer,
+    SellCommercialRequest: SellCommercialSerializer,
+    RentCommercialRequest: RentCommercialSerializer,
+    LeaseCommercialRequest: LeaseCommercialSerializer
+}

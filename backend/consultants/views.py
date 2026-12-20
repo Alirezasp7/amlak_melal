@@ -8,10 +8,17 @@ from django.shortcuts import get_object_or_404
 from django.contrib.contenttypes.models import ContentType
 from django.http import Http404 
 from django.utils import timezone
+from django.contrib.contenttypes.models import ContentType
+
+from rest_framework.views import APIView
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework import status
 
 from .utils import all_requests, ALL_REQUEST_MODELS, create_filing_from_request
 from .models import ConsultantRequest, Filing
 from .forms import FILING_FORM_MAP
+from filing_requests.serializers import SERIALIZER_MAP
 # Create your views here.
 
 
@@ -177,3 +184,43 @@ def unpublish_filing(request, pk):
     filing.save()
 
     return redirect("consultants:dashboard")
+
+
+class RequestListView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        if not request.user.is_consultant:
+            return Response({"error": "Only consultants allowed"}, status=status.HTTP_403_FORBIDDEN)
+
+        my_teken = ConsultantRequest.objects.filter(consultant=request.user)
+        taken_set = set()
+        for t in my_teken:
+            pair = (t.content_type_id, t.object_id)
+
+            taken_set.add(pair)
+
+        master_list = []
+        for model in ALL_REQUEST_MODELS:
+            requests = model.objects.select_related('user', 'district').all()
+
+            master_list.extend(requests)
+
+        master_list.sort(key=lambda x: x.created_at, reverse=True)
+
+        context = {"request": request, "taken_set": taken_set}
+
+        data = []
+        for obj in master_list:
+            serializer_class = SERIALIZER_MAP.get(type(obj))
+            if serializer_class is None:
+                continue
+
+            ct_id = ContentType.objects.get_for_model(obj)
+
+            item = serializer_class(obj, context=context).data
+            item["taken_set"] = (ct_id, obj.pk) in taken_set
+
+            data.append(item)
+
+        return Response(data)

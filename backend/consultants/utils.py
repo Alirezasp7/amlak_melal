@@ -5,12 +5,20 @@ from .models import Filing
 
 from filing_requests.models import (
     BuyApartmentRequest, SellApartmentRequest,
-    LeaseApartmentRequest, RentApartmentRequest
+    LeaseApartmentRequest, RentApartmentRequest,
+    BuyOfficeRequest, SellOfficeRequest, 
+    LeaseOfficeRequest, RentOfficeRequest,
+    BuyCommercialRequest, SellCommercialRequest,
+    LeaseCommercialRequest, RentCommercialRequest
 )
 
 ALL_REQUEST_MODELS = [
     BuyApartmentRequest, SellApartmentRequest,
-    LeaseApartmentRequest, RentApartmentRequest
+    LeaseApartmentRequest, RentApartmentRequest,
+    BuyOfficeRequest, SellOfficeRequest, 
+    LeaseOfficeRequest, RentOfficeRequest,
+    BuyCommercialRequest, SellCommercialRequest,
+    LeaseCommercialRequest, RentCommercialRequest
 ]
 
 def all_requests():
