@@ -37,7 +37,7 @@ class BaseRequest(models.Model):
     #range price
     min_price = models.BigIntegerField(blank=True, null=True)
     max_price = models.BigIntegerField(blank=True, null=True)
-
+    
     #exact price
     exact_price = models.BigIntegerField(blank=True, null=True)
 

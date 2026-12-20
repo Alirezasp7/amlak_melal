@@ -1,16 +1,18 @@
 from django.urls import path
-from . import views
+from .views import home, request_detail, take_request, dashboard, filing_edit, delete_request, delete_filing, publish_filing, unpublish_filing, RequestListView 
 
 app_name = "consultants"
 
 urlpatterns = [
-    path("", views.home, name="home"),
-    path("request/<int:ct_id>/<int:pk>", views.request_detail , name="request_detail"),
-    path("request/<int:ct_id>/<int:pk>/take", views.take_request , name="take_request"),
-    path("dashboard/", views.dashboard, name="dashboard"),
-    path("filing/<int:pk>/edit", views.filing_edit, name="filing_edit"),
-    path("request/<int:ct_id>/<int:pk>/delete", views.delete_request, name="delete_request"),
-    path("filing/<int:pk>/delete", views.delete_filing, name="delete_filing"),
-    path("filing/<int:pk>/publish", views.publish_filing, name="publish_filing"),
-    path("filing/<int:pk>/unpublish", views.unpublish_filing, name="unpublish_filing")  
+    path("", home, name="home"),
+    path("request/<int:ct_id>/<int:pk>", request_detail, name="request_detail"),
+    path("request/<int:ct_id>/<int:pk>/take", take_request, name="take_request"),
+    path("dashboard/", dashboard, name="dashboard"),
+    path("filing/<int:pk>/edit", filing_edit, name="filing_edit"),
+    path("request/<int:ct_id>/<int:pk>/delete", delete_request, name="delete_request"),
+    path("filing/<int:pk>/delete", delete_filing, name="delete_filing"),
+    path("filing/<int:pk>/publish", publish_filing, name="publish_filing"),
+    path("filing/<int:pk>/unpublish", unpublish_filing, name="unpublish_filing"),
+    #Api
+    path("request/list", RequestListView.as_view(), name="request_list"),
 ]
