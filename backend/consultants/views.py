@@ -62,32 +62,38 @@ def request_detail(request, ct_id, pk):
     })
 
 
-@login_required
-@consultant_required
-@require_POST
-def take_request(request, ct_id, pk):
-    content_type = get_object_or_404(ContentType, pk=ct_id)
-    model = content_type.model_class()
+class TakeRequestView(APIView):
+    permission_classes = [IsAuthenticated]
 
-    if model is None:
-        raise Http404
+    def post(self, request, ct_id, pk):
+        if not request.user.is_consultant:
+            return Response({"error": "Only consultants allowed"}, status=status.HTTP_403_FORBIDDEN)
+       
+        content_type = get_object_or_404(ContentType, pk=ct_id)
+        model = content_type.model_class()
+
+        if model is None:
+            return Response({"error": "The model does not exist"}, status=status.HTTP_404_NOT_FOUND)
     
-    if model not in ALL_REQUEST_MODELS:
-        raise Http404
+        if model not in ALL_REQUEST_MODELS:
+            return Response({"error": "the model is not registered"}, status=status.HTTP_404_NOT_FOUND)
     
-    req = get_object_or_404(model, pk=pk)
+        req = get_object_or_404(model, pk=pk)
 
-    if req.user_type in ("buyer", "tenant"): 
-        ConsultantRequest.objects.get_or_create(
-            consultant=request.user,
-            content_type=content_type,
-            object_id=req.pk
-        )
+        if req.user_type in ("buyer", "tenant"): 
+            ConsultantRequest.objects.get_or_create(
+                consultant=request.user,
+                content_type=content_type,
+                object_id=req.pk
+            )
 
-    if req.user_type in ("seller", "landlord"):
-        create_filing_from_request(req, request.user)
+            return Response({"kind": "demand"}, status=status.HTTP_200_OK)
+        elif req.user_type in ("seller", "landlord"):
+            create_filing_from_request(req, request.user)
 
-    return redirect("consultants:request_detail", ct_id=ct_id, pk=pk)
+            return Response({"kind": "filing"}, status=status.HTTP_201_CREATED)
+
+        return Response({"error": f"Unsupported user type: {req.user_type}"}, status=status.HTTP_400_BAD_REQUEST)
 
 
 @login_required
@@ -219,7 +225,9 @@ class RequestListView(APIView):
             ct_id = ContentType.objects.get_for_model(obj)
 
             item = serializer_class(obj, context=context).data
+
             item["taken_set"] = (ct_id, obj.pk) in taken_set
+            item["content_type"] = ContentType.objects.get_for_model(obj).id
 
             data.append(item)
 

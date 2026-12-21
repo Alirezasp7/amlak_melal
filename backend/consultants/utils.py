@@ -78,9 +78,9 @@ def create_filing_from_request(req, user):
         floor=getattr(req, "floor", None),
         total_floors=getattr(req, "total_floors", None),
         units_per_floor=getattr(req, "units_per_floor", None),
-        year_built=getattr(req, "year_built", ""),
-        occupancy_status=getattr(req, "occupancy_status", ""),
-        deed_status=getattr(req, "deed_status", ""),
+        year_built=getattr(req, "year_built", None),
+        occupancy_status=getattr(req, "occupancy_status", None),
+        deed_status=getattr(req, "deed_status", None),
 
         # features
         has_elevator=getattr(req, "has_elevator", False),
@@ -102,15 +102,15 @@ def create_filing_from_request(req, user):
         filing.price = getattr(req, "exact_price", None)
 
     elif req.user_type == "landlord":
-        filing.deposit = getattr(req, "exact_deposit", None)
-        filing.monthly_rent = getattr(req, "exact_monthly_rent", None)
+        filing.exact_deposit = getattr(req, "exact_deposit", None)
+        filing.exact_monthly_rent = getattr(req, "exact_monthly_rent", None)
         filing.is_convertible = getattr(req, "is_convertible", False)
 
         if filing.is_convertible:
             filing.min_deposit = getattr(req, "min_deposit", None)
             filing.max_deposit = getattr(req, "max_deposit", None)
-            filing.min_rent = getattr(req, "min_monthly_rent", None)
-            filing.max_rent = getattr(req, "max_monthly_rent", None)
+            filing.min_monthly_rent = getattr(req, "min_monthly_rent", None)
+            filing.max_monthly_rent = getattr(req, "max_monthly_rent", None)
 
     # 6. Save and return
     filing.save()
