@@ -1,4 +1,3 @@
-
 import GoBackButton from "../../../components/GoBackButton.jsx";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -19,35 +18,37 @@ const ApartmentBuy = () => {
     const [hasBalcony, setHasBalcony] = useState(false);
     const [hasParking, setHasParking] = useState(false);
     const [hasStorage, setHasStorage] = useState(false);
+
     //navigation
     const Navigate = useNavigate();
 
     //send data function vars
     const [message, setMessage] = useState("Sending...");
-    const [display, setDisplay] = useState("none");
+    const [messageDisplay, setMessageDisplay] = useState("none");
     const [added, setAdded] = useState(false);
     const [error, setError] = useState(null);
     const [isSending, setIsSending] = useState(false);
+    const [timerTrigger, setTimerTrigger] = useState(0);
 
     const sendData = async () => {
-        if (isSending || added) {
+        if (isSending) {
             return;
         }
-        
-        setIsSending(true);
-        setDisplay("block");
-        setMessage("Sending...");
-        setError(null);
 
         try {
-            const response = await fetch("http://127.0.0.1:8000/requests/buy-apartment/", {
+            //message handling
+            setIsSending(true);
+            setMessageDisplay('block');
+            setMessage('Sending...')
+
+            const response = await fetch("http://localhost:8000/new-endpoint/test", {
                 method: "POST",
                 headers: {
                     "X-CSRFToken": token,
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
-                    district: district,
+                    // district: district,
                     min_price: minPrice,
                     max_price: maxPrice,
                     min_area: minArea,
@@ -62,52 +63,58 @@ const ApartmentBuy = () => {
                 }),
             });
 
+            //error handling
             if (!response.ok) {
                 throw new Error(`Request failed with status ${response.status}`);
             }
 
-            setMessage("Added.");
+            // success
             setAdded(true);
+            setMessage("Added.");
+            setError(false);
+            console.log("api response status:", response.status);
+
         } catch (err) {
-            const errorMessage = err instanceof Error ? err.message : "An unknown error occurred";
-            setError(errorMessage);
-            setMessage(`Error: ${error}`);
+            const errMessage = err instanceof Error ? err.message : "An unknown error occurred";
+            setError(true);
+            setMessage(`Error: ${errMessage}`);
+            setIsSending(false);
+            console.log('catch error,  ', 'error status:', error);
+            console.log('messag:', message);
+
         } finally {
             setIsSending(false);
+            setTimerTrigger(prev => prev + 1);        
         }
     };
 
-    const AdditionButton = () => {
-        sendData();
-    };
-
     useEffect(() => {
-        if (!isSending) {
-            const timer = setTimeout(() => {
-                setDisplay('none');
-            }, 3000);
+        if (timerTrigger) {
+            const messageDisplayTimer = setTimeout(() => {
+                setMessageDisplay('none');
+            }, 2000);
 
-            return () => clearTimeout(timer);
+            let navigationTimer;
+
+            if (added) {
+                navigationTimer = setTimeout(() => {
+                    Navigate(-1);
+                }, 5000);
+            }
+
+            return () => {
+                clearTimeout(messageDisplayTimer);
+                clearTimeout(navigationTimer);
+            };
         }
-    }, [isSending]);
+    }, [timerTrigger, added]);
 
-    useEffect(() => {
-        if (!added) {
-            return;
-        }
-
-        const timeoutId = setTimeout(() => {
-            Navigate(-1);
-        }, 4000);
-
-        return () => clearTimeout(timeoutId);
-    }, [added, Navigate]);
-
-    console.log(bedroomNumber);
+    // const additionInputCheck = () => {
+    // }
 
     return (
         <>
-            <Message message={message} visibility={display} />
+            <Message message={message} visibility={messageDisplay} />
             <GoBackButton />
             <div className="addition-page">
                 <p><label htmlFor="district">District:</label> <input id="district" name="district" type="number" step={1} value={district ?? ""} onChange={(e) => setDistrict(Number(e.target.value))} /></p>
@@ -132,7 +139,7 @@ const ApartmentBuy = () => {
                 <p><label htmlFor="has_elevator">Elevator?</label> <input id="has_elevator" name="has_elevator" type="checkbox" checked={hasElevator} onChange={(e) => setHasElevator(e.target.checked)} /></p>
                 <p><label htmlFor="has_balcony">Balcony?</label> <input id="has_balcony" name="has_balcony" type="checkbox" checked={hasBalcony} onChange={(e) => setHasBalcony(e.target.checked)} /></p>
                 <p><label htmlFor="has_storage">Storage?</label> <input id="has_storage" name="has_storage" type="checkbox" checked={hasStorage} onChange={(e) => setHasStorage(e.target.checked)} /></p>
-                <input value={"Add?"} onClick={() => (AdditionButton())} type="button" />
+                <input value={"Add?"} onClick={() => (sendData())} type="button" />
             </div>
         </>
     );

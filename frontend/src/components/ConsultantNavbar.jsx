@@ -12,7 +12,7 @@ const Navbar = () => {
                <Link className='Navbar-Link' to="/ConsultantList">Consultants</Link> 
             </li>
             <li className='navbar-button'>
-               <Link className='Navbar-Link' to="/SignUp">Account</Link> 
+               <Link className='Navbar-Link' to="/ConsultantNavi">Account</Link> 
             </li>
             <li className='navbar-button'>
                <Link className='Navbar-Link' to="/ConsultantDashboard">Dashboard</Link> 

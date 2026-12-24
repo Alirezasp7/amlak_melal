@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
-// import SearchFilter from '../SearchFilter';
 import { useState, useEffect } from 'react';
 import './design/Home.css';
 
 const ApiListResposnse = () => {
+    
 
     const [list, setList] = useState([]);
     const [loading, setLoading] = useState(true);

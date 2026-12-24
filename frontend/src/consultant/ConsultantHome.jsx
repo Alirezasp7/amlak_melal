@@ -9,8 +9,6 @@ const ConsultantHome = () => {
 
     const [openItems, setOpenItems] = useState([]);
 
-    const sellTypeFilter = myDoneProjects.filter( myDoneProjects.type == 'sell');
-    const rentTypeFilter = myDoneProjects.filter( myDoneProjects.type == 'rent');
 
     const toggle = (name) =>
       setOpenItems((prev) =>

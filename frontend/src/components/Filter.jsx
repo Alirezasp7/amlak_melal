@@ -1,21 +1,50 @@
-import { useState } from "react";
+export function filtering(list, propertyType, listingType, minPrice, maxPrice, district)  {
+
+    if(propertyType === 'all') {
+        const propertyTypeFilter = list;
+        return propertyTypeFilter;
+    } else if(propertyType !== 'all') {
+        const propertyTypeFilter = list.filter(item => item.propertyType === propertyType);
+        return propertyTypeFilter;
+    }
+
+    if(listingType === 'all') {
+        const listingTypeFilter = list;
+        return listingTypeFilter;
+    } else if(listingType !== 'all') {
+        const listingTypeFilter = list.filter(item => item.listingType === listingType);
+        return listingTypeFilter;
+    }
+
+    if(district === 'all') {
+        const districtFilter = list;
+        return districtFilter;
+    } else if(district !== 'all') {
+        const districtFilter = list.filter(item => item.district === district);
+        return districtFilter;
+    }
+    
+    const filteredList = list.filter(item =>
+        propertyTypeFilter.includes(item) 
+        && districtFilter.includes(item)
+        && listingTypeFilter.includes(item)
+        && item.price >= minPrice && item.price <= maxPrice);
+
+
+    console.log('propertyType:', propertyType);
+    console.log('listingType:', listingType);
+    console.log('min price:', minPrice, ', max price:', maxPrice);
+    
+    return filteredList;
+}
 
 const Filter = () => {
 
-    const testArray = [{name:'A', price:'10', clientType:'rent', propertyType:'office'}];
-
-    const filtered = testArray.filter(testArray.propertyType == `${propertyTypeFilter}` 
-        && testArray.clientType == `${clientTypeFilter}`
-        && Number(testArray.price) > maxPrice && Number(testArray.price) < minPrice);
-
-    const [minPrice, setMinPrice] = useState(null);
-    const [maxPrice, setMaxPrice] = useState(null);
-    const [propertyTypeFilter, setPropertyTypeFilter] = useState('');
-    const [clientTypeFilter, setClientTypeFilter] = useState('');
-
-    console.log('client:', clientTypeFilter);
-    console.log('property:', propertyTypeFilter);
     return(
+      <div>
+        <div>
+            {/* fgg */}
+        </div>
         <div>
             <div>
                 <p> property type:
@@ -44,6 +73,6 @@ const Filter = () => {
                 <p>max: <input value={maxPrice} type="number" onChange={(e) => setMaxPrice(e.target.value)}/>billion</p>
             </div>
         </div>
+        </div>
     )
 }
-export default Filter;
