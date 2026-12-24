@@ -1,0 +1,93 @@
+    //send data function vars
+    const [message, setMessage] = useState("Sending...");
+    const [display, setDisplay] = useState("none");
+    const [added, setAdded] = useState(false);
+    const [error, setError] = useState(null);
+    const [isSending, setIsSending] = useState(false);
+
+    const sendData = async () => {
+        // if (isSending || added) {
+        //     return;
+        // }
+
+        // if(error == null) {
+
+        // }
+        // setIsSending(true);
+        // setDisplay("block");
+        // setMessage("Sending...");
+        // setError(null);
+
+        try {
+            const response = await fetch("http://127.0.0.1:8000/requests/buy-apartment/", {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": token,
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    district: district,
+                    min_price: minPrice,
+                    max_price: maxPrice,
+                    min_area: minArea,
+                    max_area: maxArea,
+                    bedrooms: bedroomNumber,
+                    year_built: yearBuilt,
+                    has_elevator: hasElevator,
+                    has_storage: hasStorage,
+                    has_balcony: hasBalcony,
+                    has_parking: hasParking,
+                    description: description
+                }),
+            });
+
+            if (!response.ok) {
+                throw new Error(`Request failed with status ${response.status}`);
+            }
+
+            setMessage("Added.");
+            setAdded(true);
+        } catch (err) {
+            const errorMessage = err instanceof Error ? err.message : "An unknown error occurred";
+            setError(errorMessage);
+            setMessage(`Error: ${error}`);
+            // setAdded(false);
+        } finally {
+            
+            setIsSending(false);
+        }
+    };
+
+    const AdditionButton = () => {
+        sendData();
+    };
+
+    useEffect(() => {
+        if (!isSending) {
+            const timer = setTimeout(() => {
+                setDisplay('none');
+            }, 3000);
+
+            return () => clearTimeout(timer);
+        }
+    }, [isSending]);
+
+    useEffect(() => {
+        if (!added) {
+            return;
+        }
+        if(added) {
+            const timeoutId = setTimeout(() => {
+                Navigate(-1);
+            }, 4000);
+
+            return () => clearTimeout(timeoutId);
+        }
+    }, [added, Navigate]);
+
+    console.log("sending:", isSending);
+    console.log('message:', message);
+    console.log("error:", error);
+    console.log("add:", added);
+    console.log("display:", display);
+    console.log("bedroomNumber", bedroomNumber);

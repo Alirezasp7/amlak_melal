@@ -1,6 +1,5 @@
 import './design/ConsultantHome.css'
 import { useState } from 'react';
-import Filter from '../components/Filter';
 
 const ConsultantDashboard = () => {
 
@@ -43,4 +42,4 @@ const ConsultantDashboard = () => {
         </div>
     )
 }
-export default ConsultantDashboard
+export default ConsultantDashboard;

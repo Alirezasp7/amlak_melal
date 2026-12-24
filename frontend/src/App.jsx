@@ -3,13 +3,14 @@ import Client from './userPanels/Client';
 import Consultant from './userPanels/Consultant';
 
 function App() {
-
+  
   const userType = 'client';
 
-  if(userType == 'client') {
+  if(userType === 'client' || userType === null) {
+    console.log(typeof userType);
     return <Client/>
   }
-  if(userType == 'consultant') {
+  if(userType === 'consultant') {
     return <Consultant/>
   }
   else {
@@ -18,3 +19,5 @@ function App() {
 }
 
 export default App;
+
+
